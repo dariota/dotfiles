@@ -6,22 +6,38 @@
 	cmd = diff-pdf \"$LOCAL\" \"$REMOTE\"
 [rebase]
 	autosquash = true
+	autostash = true
 [fetch]
 	prune = true
+	pruneTags = true
+[diff]
+	algorithm = histogram
+	renames = true
+	colorMoved = plain
 [alias]
 	log = log --show-signature
+	cnv = commit --no-verify
 	graph = log --all --graph --decorate --oneline --simplify-by-decoration
 	long-graph = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 	psuh = push
 	s = status -s
 	oops = commit --amend --no-edit
+	blame = blame -w -C -C -C
 [push]
 	default = current
+	autoSetupRemote = true
 [commit]
 	gpgsign = true
+	verbose = true
 [core]
 	excludesfile = ~/.gitignore
 [protocol]
 	version = 2
 [pull]
 	ff = only
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[init]
+	defaultBranch = main
