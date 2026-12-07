@@ -3,9 +3,9 @@ scrolling:
 
 font:
   normal:
-    family: AnonymousPro
+    family: 'Anonymous Pro'
 
-  size: 8.0
+  size: 14.0
 
 draw_bold_text_with_bright_colours: true
 
@@ -13,13 +13,13 @@ schemes:
   Mine: &Mine
     primary:
       background: '#000000'
-      foreground: '#ffffff'
+      foreground: '#cccccc'
     cursor:
       text: CellBackground
       cursor: CellForeground
     selection:
       text: CellForeground
-      background: '#cccccc'
+      background: '#888888'
     normal:
       black: '#2e3436'
       red: '#a40000'
