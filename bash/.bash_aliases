@@ -22,13 +22,15 @@ alias dict='sdcv'
 
 alias wip-commit='git commit -m "WIP" --no-gpg-sign --no-verify'
 
-#alias clear_branches='git for-each-ref --format "%(refname:short)" refs/heads | grep -v "$(git rev-parse --abbrev-ref origin/HEAD | sed '"'"'s!origin/!!'"'"')" | grep -v "$(git rev-parse --abbrev-ref HEAD)" | xargs git branch -d'
+_branch_has_description() {
+	git config --get "branch.$1.description" > /dev/null
+}
 
 clear_branches() {
 	declare -a failed_branches=()
 
 	for branch in $(git for-each-ref --format "%(refname:short)" refs/heads | grep -v "$(git rev-parse --abbrev-ref origin/HEAD | sed 's!origin/!!')" | grep -v "$(git rev-parse --abbrev-ref HEAD)"); do
-		if ! git branch -d "${branch}"; then
+		if ! _branch_has_description "${branch}" && ! git branch -d "${branch}"; then
 			failed_branches+=("${branch}")
 		fi
 	done
@@ -45,16 +47,14 @@ clear_branches() {
 
 	for branch in "${failed_branches[@]}"; do
 		echo ""
-		if ! git config --get "branch.${branch}.description" > /dev/null; then
-			KILL_BRANCH="${KILL_DEFAULT}"
-			while [ "${KILL_BRANCH}" != "y" ] && [ "${KILL_BRANCH}" != "n" ]; do
-				read -r -p "Force delete ${branch}? (y/n) " KILL_BRANCH
-			done
-			if [ "${KILL_BRANCH}" == "y" ]; then
-				git branch -D "${branch}"
-			elif [ "${KILL_BRANCH}" == "n" ]; then
-				git branch --edit-description "${branch}"
-			fi
+		KILL_BRANCH="${KILL_DEFAULT}"
+		while [ "${KILL_BRANCH}" != "y" ] && [ "${KILL_BRANCH}" != "n" ]; do
+			read -r -p "Force delete ${branch}? (y/n) " KILL_BRANCH
+		done
+		if [ "${KILL_BRANCH}" == "y" ]; then
+			git branch -D "${branch}"
+		elif [ "${KILL_BRANCH}" == "n" ]; then
+			git branch --edit-description "${branch}"
 		fi
 	done
 }
